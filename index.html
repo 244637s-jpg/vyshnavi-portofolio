@@ -1,0 +1,1910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Ch. Sai Durga Vyshnavi | AI Portfolio</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:#100018;
+    color:white;
+    overflow-x:hidden;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    background:
+        radial-gradient(circle at 15% 20%,rgba(142,43,190,.25),transparent 30%),
+        radial-gradient(circle at 85% 15%,rgba(255,40,180,.20),transparent 30%),
+        linear-gradient(135deg,#16051f,#09000e);
+}
+
+/* NAVBAR */
+
+header{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:75px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 7%;
+    background:rgba(10,0,18,.92);
+    border-bottom:1px solid rgba(255,55,210,.3);
+    z-index:1000;
+    backdrop-filter:blur(12px);
+}
+
+.logo{
+    font-size:25px;
+    font-weight:bold;
+    color:#ff42d0;
+}
+
+nav{
+    display:flex;
+    gap:30px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    font-size:15px;
+    transition:.3s;
+}
+
+nav a:hover,
+nav a.active{
+    color:#ff42d0;
+    text-shadow:0 0 15px #ff42d0;
+}
+
+/* COMMON */
+
+section{
+    min-height:100vh;
+    padding:120px 7% 80px;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.section-number{
+    color:#ff42d0;
+    letter-spacing:6px;
+    font-size:13px;
+    margin-bottom:18px;
+}
+
+.section-title h2{
+    font-size:48px;
+}
+
+.section-title h2 span{
+    color:#ff42d0;
+}
+
+/* HOME */
+
+#home{
+    display:flex;
+    align-items:center;
+    min-height:100vh;
+    padding-top:130px;
+}
+
+.home-content{
+    max-width:900px;
+}
+
+.home-content h1{
+    font-size:68px;
+    line-height:1.05;
+    margin-bottom:25px;
+}
+
+.home-content h1 span{
+    color:#ff42d0;
+}
+
+.home-content p{
+    font-size:20px;
+    line-height:1.7;
+    color:#c8b6d1;
+    max-width:800px;
+}
+
+.buttons{
+    margin-top:35px;
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    display:inline-block;
+    padding:15px 25px;
+    border:1px solid #ff42d0;
+    border-radius:8px;
+    color:white;
+    background:transparent;
+    text-decoration:none;
+    cursor:pointer;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.btn:hover{
+    background:#ff42d0;
+    color:#16001d;
+    box-shadow:0 0 25px rgba(255,66,208,.5);
+}
+
+.btn-primary{
+    background:#ff42d0;
+    color:#18001d;
+}
+
+/* ABOUT */
+
+.about-container{
+    max-width:1100px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:300px 1fr;
+    gap:60px;
+    align-items:center;
+}
+
+.profile-box{
+    text-align:center;
+}
+
+.profile-image{
+    width:260px;
+    height:310px;
+    object-fit:cover;
+    border-radius:20px;
+    border:2px solid #ff42d0;
+    box-shadow:0 0 30px rgba(255,66,208,.25);
+    background:#21072c;
+}
+
+.profile-placeholder{
+    width:260px;
+    height:310px;
+    border:2px dashed #ff42d0;
+    border-radius:20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:auto;
+    color:#c9abc9;
+}
+
+.about-text h3{
+    font-size:35px;
+    margin-bottom:20px;
+}
+
+.about-text p{
+    color:#c7b4cf;
+    font-size:17px;
+    line-height:1.8;
+    margin-bottom:20px;
+}
+
+.profile-actions{
+    margin-top:20px;
+}
+
+.file-input{
+    display:none;
+}
+
+.info-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
+    margin-top:25px;
+}
+
+.info-box{
+    padding:17px;
+    border:1px solid rgba(255,66,208,.3);
+    border-radius:10px;
+    background:rgba(40,10,50,.4);
+}
+
+.info-box strong{
+    color:#ff42d0;
+    display:block;
+    margin-bottom:6px;
+}
+
+/* SKILLS */
+
+.skills-grid{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:20px;
+}
+
+.skill-card{
+    min-height:220px;
+    padding:30px 20px;
+    border:1px solid rgba(255,66,208,.4);
+    border-radius:15px;
+    background:rgba(35,8,45,.65);
+    text-align:center;
+    transition:.35s;
+    cursor:pointer;
+}
+
+.skill-card:hover{
+    transform:translateY(-8px);
+    border-color:#ff42d0;
+    box-shadow:0 0 25px rgba(255,66,208,.25);
+}
+
+.skill-icon{
+    font-size:48px;
+    margin-bottom:20px;
+}
+
+.skill-card h3{
+    margin-bottom:12px;
+}
+
+.skill-card p{
+    color:#bca9c4;
+}
+
+.skill-card a{
+    display:block;
+    margin-top:18px;
+    color:#ff42d0;
+    text-decoration:none;
+    font-size:14px;
+}
+
+/* PROJECTS */
+
+.projects-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.project-card{
+    padding:30px;
+    min-height:230px;
+    border:1px solid rgba(255,66,208,.35);
+    border-radius:15px;
+    background:rgba(35,8,45,.7);
+    transition:.3s;
+}
+
+.project-card:hover{
+    transform:translateY(-7px);
+    border-color:#ff42d0;
+}
+
+.project-card .icon{
+    font-size:38px;
+    margin-bottom:20px;
+}
+
+.project-card h3{
+    color:#ff68d8;
+    margin-bottom:15px;
+}
+
+.project-card p{
+    color:#c1aec8;
+    line-height:1.7;
+}
+
+/* CERTIFICATES */
+
+.certificate-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.certificate-card{
+    padding:30px;
+    text-align:center;
+    border:1px solid rgba(255,66,208,.35);
+    border-radius:15px;
+    background:rgba(35,8,45,.7);
+    transition:.3s;
+}
+
+.certificate-card:hover{
+    transform:translateY(-7px);
+    border-color:#ff42d0;
+    box-shadow:0 0 25px rgba(255,66,208,.2);
+}
+
+.certificate-icon{
+    font-size:45px;
+    margin-bottom:20px;
+}
+
+.certificate-card h3{
+    color:#ff68d8;
+    margin-bottom:12px;
+}
+
+.certificate-card p{
+    color:#bda9c5;
+    line-height:1.6;
+    margin-bottom:20px;
+}
+
+.cert-buttons{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.small-btn{
+    padding:10px 16px;
+    border-radius:7px;
+    border:1px solid #ff42d0;
+    background:transparent;
+    color:white;
+    cursor:pointer;
+    text-decoration:none;
+}
+
+.small-btn:hover{
+    background:#ff42d0;
+    color:#17001e;
+}
+
+.upload-btn{
+    background:#ff42d0;
+    color:#16001d;
+}
+
+/* RESUME */
+
+.resume-box{
+    max-width:800px;
+    margin:50px auto 0;
+    padding:35px;
+    text-align:center;
+    border:1px solid rgba(255,66,208,.4);
+    border-radius:15px;
+    background:rgba(35,8,45,.65);
+}
+
+.resume-box h3{
+    color:#ff68d8;
+    margin-bottom:15px;
+}
+
+.resume-box p{
+    color:#bca9c4;
+    margin-bottom:20px;
+}
+
+/* CONTACT */
+
+.contact-container{
+    max-width:1000px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+}
+
+.contact-card{
+    padding:30px;
+    border:1px solid rgba(255,66,208,.35);
+    border-radius:15px;
+    background:rgba(35,8,45,.7);
+}
+
+.contact-card h3{
+    color:#ff68d8;
+    margin-bottom:20px;
+}
+
+.contact-item{
+    padding:15px 0;
+    border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.contact-item:last-child{
+    border-bottom:none;
+}
+
+.contact-item strong{
+    color:#ff42d0;
+}
+
+.contact-item a{
+    color:white;
+    text-decoration:none;
+}
+
+.contact-item a:hover{
+    color:#ff42d0;
+}
+
+/* FOOTER */
+
+footer{
+    padding:30px;
+    text-align:center;
+    border-top:1px solid rgba(255,66,208,.25);
+    color:#9d8ca4;
+}
+
+/* MODAL */
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.85);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:2000;
+    padding:20px;
+}
+
+.modal.show{
+    display:flex;
+}
+
+.modal-content{
+    max-width:900px;
+    max-height:90vh;
+    background:#18001f;
+    border:1px solid #ff42d0;
+    border-radius:15px;
+    padding:20px;
+    position:relative;
+    text-align:center;
+}
+
+.modal-content img{
+    max-width:100%;
+    max-height:75vh;
+    object-fit:contain;
+    border-radius:8px;
+}
+
+.close{
+    position:absolute;
+    right:12px;
+    top:8px;
+    width:35px;
+    height:35px;
+    border-radius:50%;
+    border:1px solid #ff42d0;
+    background:#ff42d0;
+    color:#16001d;
+    font-size:22px;
+    cursor:pointer;
+}
+
+/* MOBILE */
+
+@media(max-width:1000px){
+
+    .skills-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .projects-grid,
+    .certificate-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .home-content h1{
+        font-size:52px;
+    }
+}
+
+@media(max-width:700px){
+
+    header{
+        padding:0 20px;
+        height:auto;
+        min-height:70px;
+        flex-direction:column;
+        gap:12px;
+        padding-top:15px;
+        padding-bottom:15px;
+    }
+
+    nav{
+        gap:13px;
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    nav a{
+        font-size:12px;
+    }
+
+    section{
+        padding-left:20px;
+        padding-right:20px;
+    }
+
+    .home-content h1{
+        font-size:42px;
+    }
+
+    .home-content p{
+        font-size:16px;
+    }
+
+    .about-container{
+        grid-template-columns:1fr;
+        text-align:center;
+    }
+
+    .info-grid{
+        grid-template-columns:1fr;
+    }
+
+    .skills-grid,
+    .projects-grid,
+    .certificate-grid,
+    .contact-container{
+        grid-template-columns:1fr;
+    }
+
+    .section-title h2{
+        font-size:38px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header>
+
+    <div class="logo">
+        Ch. Sai Durga Vyshnavi
+    </div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#certificates">Certificates</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+</header>
+
+
+<!-- HOME -->
+
+<section id="home">
+
+    <div class="home-content">
+
+        <h1>
+            Hi, I'm Ch.
+            <span>Sai Durga Vyshnavi</span>
+        </h1>
+
+        <p>
+            B.Sc Artificial Intelligence student passionate about
+            Python, Machine Learning, Deep Learning and Web Development.
+        </p>
+
+        <div class="buttons">
+
+            <a href="#about" class="btn btn-primary">
+                Explore My Portfolio
+            </a>
+
+            <a href="#contact" class="btn">
+                Contact Me
+            </a>
+
+            <a href="#resume" class="btn">
+                My Resume
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section id="about">
+
+    <div class="section-title">
+
+        <div class="section-number">
+            01 / ABOUT
+        </div>
+
+        <h2>
+            About <span>Me</span>
+        </h2>
+
+    </div>
+
+
+    <div class="about-container">
+
+        <div class="profile-box">
+
+            <div id="profileContainer">
+
+                <div class="profile-placeholder">
+                    Profile Photo
+                </div>
+
+            </div>
+
+            <div class="profile-actions">
+
+                <label for="profileUpload" class="btn btn-primary">
+                    Edit Profile / Change Photo
+                </label>
+
+                <input
+                    type="file"
+                    id="profileUpload"
+                    class="file-input"
+                    accept="image/*"
+                >
+
+            </div>
+
+        </div>
+
+
+        <div class="about-text">
+
+            <h3>
+                Ch. Sai Durga Vyshnavi
+            </h3>
+
+            <p>
+                I am a B.Sc Artificial Intelligence student interested
+                in Artificial Intelligence, Machine Learning, Deep Learning,
+                Python programming and Web Development.
+            </p>
+
+            <p>
+                I enjoy building practical projects and continuously
+                improving my technical skills through courses,
+                certifications and hands-on projects.
+            </p>
+
+
+            <div class="info-grid">
+
+                <div class="info-box">
+                    <strong>Education</strong>
+                    B.Sc Artificial Intelligence
+                </div>
+
+                <div class="info-box">
+                    <strong>Role</strong>
+                    Student
+                </div>
+
+                <div class="info-box">
+                    <strong>Phone</strong>
+                    9490475335
+                </div>
+
+                <div class="info-box">
+                    <strong>Specialization</strong>
+                    Artificial Intelligence
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SKILLS -->
+
+<section id="skills">
+
+    <div class="section-title">
+
+        <div class="section-number">
+            02 / SKILLS
+        </div>
+
+        <h2>
+            My <span>Skills</span>
+        </h2>
+
+    </div>
+
+
+    <div class="skills-grid">
+
+
+        <div class="skill-card"
+             onclick="openSkill('https://www.python.org/')">
+
+            <div class="skill-icon">🐍</div>
+
+            <h3>Python</h3>
+
+            <p>Programming</p>
+
+            <a href="https://www.python.org/"
+               target="_blank"
+               onclick="event.stopPropagation()">
+                Open Official Website →
+            </a>
+
+        </div>
+
+
+        <div class="skill-card"
+             onclick="openSkill('https://developer.mozilla.org/en-US/docs/Web/HTML')">
+
+            <div class="skill-icon">🌐</div>
+
+            <h3>HTML</h3>
+
+            <p>Web Development</p>
+
+            <a href="https://developer.mozilla.org/en-US/docs/Web/HTML"
+               target="_blank"
+               onclick="event.stopPropagation()">
+                Open Official Website →
+            </a>
+
+        </div>
+
+
+        <div class="skill-card"
+             onclick="openSkill('https://developer.mozilla.org/en-US/docs/Web/CSS')">
+
+            <div class="skill-icon">🎨</div>
+
+            <h3>CSS</h3>
+
+            <p>Web Design</p>
+
+            <a href="https://developer.mozilla.org/en-US/docs/Web/CSS"
+               target="_blank"
+               onclick="event.stopPropagation()">
+                Open Official Website →
+            </a>
+
+        </div>
+
+
+        <div class="skill-card"
+             onclick="openSkill('https://scikit-learn.org/')">
+
+            <div class="skill-icon">🤖</div>
+
+            <h3>Machine Learning</h3>
+
+            <p>Artificial Intelligence</p>
+
+            <a href="https://scikit-learn.org/"
+               target="_blank"
+               onclick="event.stopPropagation()">
+                Open Official Website →
+            </a>
+
+        </div>
+
+
+        <div class="skill-card"
+             onclick="openSkill('https://www.tensorflow.org/')">
+
+            <div class="skill-icon">🧠</div>
+
+            <h3>Deep Learning</h3>
+
+            <p>AI & Neural Networks</p>
+
+            <a href="https://www.tensorflow.org/"
+               target="_blank"
+               onclick="event.stopPropagation()">
+                Open Official Website →
+            </a>
+
+        </div>
+
+
+        <!-- CERTIFICATE SKILLS -->
+
+        <div class="skill-card"
+             onclick="openSkill('https://www.mongodb.com/')">
+
+            <div class="skill-icon">🍃</div>
+
+            <h3>MongoDB</h3>
+
+            <p>Database</p>
+
+            <a href="https://www.mongodb.com/"
+               target="_blank"
+               onclick="event.stopPropagation()">
+                Open Official Website →
+            </a>
+
+        </div>
+
+
+        <div class="skill-card"
+             onclick="openSkill('https://www.ibm.com/')">
+
+            <div class="skill-icon">💻</div>
+
+            <h3>IBM</h3>
+
+            <p>Technology</p>
+
+            <a href="https://www.ibm.com/"
+               target="_blank"
+               onclick="event.stopPropagation()">
+                Open Official Website →
+            </a>
+
+        </div>
+
+
+        <div class="skill-card"
+             onclick="openSkill('https://www.hp.com/')">
+
+            <div class="skill-icon">💼</div>
+
+            <h3>HP</h3>
+
+            <p>Technology</p>
+
+            <a href="https://www.hp.com/"
+               target="_blank"
+               onclick="event.stopPropagation()">
+                Open Official Website →
+            </a>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- PROJECTS -->
+
+<section id="projects">
+
+    <div class="section-title">
+
+        <div class="section-number">
+            03 / PROJECTS
+        </div>
+
+        <h2>
+            My <span>Projects</span>
+        </h2>
+
+    </div>
+
+
+    <div class="projects-grid">
+
+
+        <div class="project-card">
+
+            <div class="icon">🐍</div>
+
+            <h3>Python Programming Project</h3>
+
+            <p>
+                Practical Python programming project demonstrating
+                programming concepts, logic building and application
+                development.
+            </p>
+
+        </div>
+
+
+        <div class="project-card">
+
+            <div class="icon">🤖</div>
+
+            <h3>Machine Learning Project</h3>
+
+            <p>
+                Machine Learning project involving data preprocessing,
+                model training, prediction and evaluation.
+            </p>
+
+        </div>
+
+
+        <div class="project-card">
+
+            <div class="icon">🧠</div>
+
+            <h3>Deep Learning Project</h3>
+
+            <p>
+                Deep Learning project using neural networks and
+                practical model training techniques.
+            </p>
+
+        </div>
+
+
+        <div class="project-card">
+
+            <div class="icon">🍃</div>
+
+            <h3>MongoDB Certification Project</h3>
+
+            <p>
+                Database-focused learning project based on MongoDB
+                concepts, database management and practical usage.
+            </p>
+
+        </div>
+
+
+        <div class="project-card">
+
+            <div class="icon">💻</div>
+
+            <h3>IBM Certification Project</h3>
+
+            <p>
+                Technology learning project based on IBM learning
+                concepts and practical Artificial Intelligence skills.
+            </p>
+
+        </div>
+
+
+        <div class="project-card">
+
+            <div class="icon">💼</div>
+
+            <h3>HP Certification Project</h3>
+
+            <p>
+                Practical technology learning project completed as
+                part of professional skill development.
+            </p>
+
+        </div>
+
+
+        <div class="project-card">
+
+            <div class="icon">🌐</div>
+
+            <h3>Web Development Project</h3>
+
+            <p>
+                Personal portfolio website developed using HTML,
+                CSS and JavaScript.
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- CERTIFICATES -->
+
+<section id="certificates">
+
+    <div class="section-title">
+
+        <div class="section-number">
+            04 / CERTIFICATES
+        </div>
+
+        <h2>
+            My <span>Certificates</span>
+        </h2>
+
+    </div>
+
+
+    <div class="certificate-grid">
+
+
+        <!-- MONGODB -->
+
+        <div class="certificate-card">
+
+            <div class="certificate-icon">🍃</div>
+
+            <h3>MongoDB Certificate</h3>
+
+            <p>
+                MongoDB database and development certification.
+            </p>
+
+            <div class="cert-buttons">
+
+                <label class="small-btn upload-btn">
+                    Upload Real Certificate
+
+                    <input
+                        type="file"
+                        class="file-input certificate-input"
+                        data-name="mongodb"
+                        accept="image/*,.pdf"
+                    >
+
+                </label>
+
+                <button
+                    class="small-btn"
+                    onclick="viewCertificate('mongodb')">
+                    View →
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- IBM -->
+
+        <div class="certificate-card">
+
+            <div class="certificate-icon">💻</div>
+
+            <h3>IBM Certificate</h3>
+
+            <p>
+                IBM technology and Artificial Intelligence learning
+                certification.
+            </p>
+
+            <div class="cert-buttons">
+
+                <label class="small-btn upload-btn">
+                    Upload Real Certificate
+
+                    <input
+                        type="file"
+                        class="file-input certificate-input"
+                        data-name="ibm"
+                        accept="image/*,.pdf"
+                    >
+
+                </label>
+
+                <button
+                    class="small-btn"
+                    onclick="viewCertificate('ibm')">
+                    View →
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- HP -->
+
+        <div class="certificate-card">
+
+            <div class="certificate-icon">💼</div>
+
+            <h3>HP Certificate</h3>
+
+            <p>
+                HP professional technology learning certification.
+            </p>
+
+            <div class="cert-buttons">
+
+                <label class="small-btn upload-btn">
+                    Upload Real Certificate
+
+                    <input
+                        type="file"
+                        class="file-input certificate-input"
+                        data-name="hp"
+                        accept="image/*,.pdf"
+                    >
+
+                </label>
+
+                <button
+                    class="small-btn"
+                    onclick="viewCertificate('hp')">
+                    View →
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- PYTHON -->
+
+        <div class="certificate-card">
+
+            <div class="certificate-icon">🐍</div>
+
+            <h3>Python Certificate</h3>
+
+            <p>
+                Python programming and practical development
+                certification.
+            </p>
+
+            <div class="cert-buttons">
+
+                <label class="small-btn upload-btn">
+                    Upload Real Certificate
+
+                    <input
+                        type="file"
+                        class="file-input certificate-input"
+                        data-name="python"
+                        accept="image/*,.pdf"
+                    >
+
+                </label>
+
+                <button
+                    class="small-btn"
+                    onclick="viewCertificate('python')">
+                    View →
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- MACHINE LEARNING -->
+
+        <div class="certificate-card">
+
+            <div class="certificate-icon">🤖</div>
+
+            <h3>Machine Learning Certificate</h3>
+
+            <p>
+                Machine Learning concepts, algorithms and
+                applications.
+            </p>
+
+            <div class="cert-buttons">
+
+                <label class="small-btn upload-btn">
+                    Upload Real Certificate
+
+                    <input
+                        type="file"
+                        class="file-input certificate-input"
+                        data-name="machinelearning"
+                        accept="image/*,.pdf"
+                    >
+
+                </label>
+
+                <button
+                    class="small-btn"
+                    onclick="viewCertificate('machinelearning')">
+                    View →
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- WEB DEVELOPMENT -->
+
+        <div class="certificate-card">
+
+            <div class="certificate-icon">🌐</div>
+
+            <h3>Web Development Certificate</h3>
+
+            <p>
+                HTML, CSS, JavaScript and responsive web development.
+            </p>
+
+            <div class="cert-buttons">
+
+                <label class="small-btn upload-btn">
+                    Upload Real Certificate
+
+                    <input
+                        type="file"
+                        class="file-input certificate-input"
+                        data-name="webdevelopment"
+                        accept="image/*,.pdf"
+                    >
+
+                </label>
+
+                <button
+                    class="small-btn"
+                    onclick="viewCertificate('webdevelopment')">
+                    View →
+                </button>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <p style="
+        text-align:center;
+        color:#9f8ba7;
+        margin-top:30px;
+    ">
+        Upload your original certificate. It will be saved in this browser.
+    </p>
+
+</section>
+
+
+<!-- RESUME -->
+
+<section id="resume">
+
+    <div class="section-title">
+
+        <div class="section-number">
+            05 / RESUME
+        </div>
+
+        <h2>
+            My <span>Resume</span>
+        </h2>
+
+    </div>
+
+
+    <div class="resume-box">
+
+        <h3>Upload Your Resume</h3>
+
+        <p>
+            Add your latest PDF resume here.
+        </p>
+
+        <label class="btn btn-primary">
+
+            Upload Resume
+
+            <input
+                type="file"
+                id="resumeUpload"
+                class="file-input"
+                accept=".pdf"
+            >
+
+        </label>
+
+        <div id="resumeActions" style="margin-top:20px;"></div>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+    <div class="section-title">
+
+        <div class="section-number">
+            06 / CONTACT
+        </div>
+
+        <h2>
+            Contact <span>Me</span>
+        </h2>
+
+    </div>
+
+
+    <div class="contact-container">
+
+
+        <div class="contact-card">
+
+            <h3>Personal Details</h3>
+
+            <div class="contact-item">
+
+                <strong>Name</strong>
+
+                <br>
+
+                Ch. Sai Durga Vyshnavi
+
+            </div>
+
+
+            <div class="contact-item">
+
+                <strong>Education</strong>
+
+                <br>
+
+                B.Sc Artificial Intelligence
+
+            </div>
+
+
+            <div class="contact-item">
+
+                <strong>Role</strong>
+
+                <br>
+
+                Student
+
+            </div>
+
+
+            <div class="contact-item">
+
+                <strong>Phone</strong>
+
+                <br>
+
+                <a href="tel:9490475335">
+                    9490475335
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="contact-card">
+
+            <h3>Contact Details</h3>
+
+            <div class="contact-item">
+
+                <strong>Email</strong>
+
+                <br>
+
+                <span id="emailText">
+                    Your existing email
+                </span>
+
+            </div>
+
+
+            <div class="contact-item">
+
+                <strong>Roll Number</strong>
+
+                <br>
+
+                <span id="rollText">
+                    Your existing roll number
+                </span>
+
+            </div>
+
+
+            <div class="contact-item">
+
+                <strong>Course</strong>
+
+                <br>
+
+                B.Sc Artificial Intelligence
+
+            </div>
+
+
+            <div class="contact-item">
+
+                <strong>Status</strong>
+
+                <br>
+
+                Student
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    © 2026 Ch. Sai Durga Vyshnavi | AI Portfolio
+
+</footer>
+
+
+<!-- CERTIFICATE MODAL -->
+
+<div class="modal" id="certificateModal">
+
+    <div class="modal-content">
+
+        <button
+            class="close"
+            onclick="closeModal()">
+            ×
+        </button>
+
+        <div id="certificateViewer"></div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =========================
+   PROFILE PHOTO
+========================= */
+
+const profileUpload =
+    document.getElementById("profileUpload");
+
+const profileContainer =
+    document.getElementById("profileContainer");
+
+
+function loadProfilePhoto(){
+
+    const savedPhoto =
+        localStorage.getItem("profilePhoto");
+
+    if(savedPhoto){
+
+        profileContainer.innerHTML = `
+            <img
+                src="${savedPhoto}"
+                class="profile-image"
+                alt="Profile Photo">
+        `;
+
+    }
+
+}
+
+
+profileUpload.addEventListener("change",function(){
+
+    const file = this.files[0];
+
+    if(!file) return;
+
+    if(!file.type.startsWith("image/")){
+
+        alert("Please select an image file.");
+
+        return;
+
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(e){
+
+        localStorage.setItem(
+            "profilePhoto",
+            e.target.result
+        );
+
+        loadProfilePhoto();
+
+        alert("Profile photo updated successfully!");
+
+    };
+
+    reader.readAsDataURL(file);
+
+});
+
+
+loadProfilePhoto();
+
+
+/* =========================
+   REAL SKILL WEBSITES
+========================= */
+
+function openSkill(url){
+
+    window.open(
+        url,
+        "_blank",
+        "noopener,noreferrer"
+    );
+
+}
+
+
+/* =========================
+   CERTIFICATE UPLOAD
+========================= */
+
+const certificateInputs =
+    document.querySelectorAll(".certificate-input");
+
+
+certificateInputs.forEach(input => {
+
+    input.addEventListener("change",function(){
+
+        const file = this.files[0];
+
+        if(!file) return;
+
+        const certificateName =
+            this.dataset.name;
+
+        const reader =
+            new FileReader();
+
+
+        reader.onload = function(e){
+
+            localStorage.setItem(
+                "certificate_" + certificateName,
+                JSON.stringify({
+                    name:file.name,
+                    type:file.type,
+                    data:e.target.result
+                })
+            );
+
+
+            alert(
+                "Real certificate uploaded successfully!"
+            );
+
+        };
+
+
+        reader.readAsDataURL(file);
+
+    });
+
+});
+
+
+/* =========================
+   VIEW CERTIFICATE
+========================= */
+
+function viewCertificate(name){
+
+    const saved =
+        localStorage.getItem(
+            "certificate_" + name
+        );
+
+
+    const viewer =
+        document.getElementById(
+            "certificateViewer"
+        );
+
+
+    if(!saved){
+
+        viewer.innerHTML = `
+            <h2 style="color:#ff42d0">
+                Certificate Not Uploaded
+            </h2>
+
+            <p style="
+                color:#c5b2cb;
+                margin-top:15px;
+            ">
+                Please click
+                "Upload Real Certificate"
+                and select your original certificate.
+            </p>
+        `;
+
+    }else{
+
+        const certificate =
+            JSON.parse(saved);
+
+
+        if(
+            certificate.type === "application/pdf"
+        ){
+
+            viewer.innerHTML = `
+
+                <h2 style="
+                    color:#ff42d0;
+                    margin-bottom:20px;
+                ">
+                    ${certificate.name}
+                </h2>
+
+                <a
+                    href="${certificate.data}"
+                    target="_blank"
+                    class="btn btn-primary">
+                    Open PDF Certificate
+                </a>
+
+            `;
+
+        }else{
+
+            viewer.innerHTML = `
+
+                <h2 style="
+                    color:#ff42d0;
+                    margin-bottom:15px;
+                ">
+                    ${certificate.name}
+                </h2>
+
+                <img
+                    src="${certificate.data}"
+                    alt="Certificate">
+
+            `;
+
+        }
+
+    }
+
+
+    document
+        .getElementById("certificateModal")
+        .classList.add("show");
+
+}
+
+
+function closeModal(){
+
+    document
+        .getElementById("certificateModal")
+        .classList.remove("show");
+
+}
+
+
+/* CLOSE MODAL OUTSIDE */
+
+document
+    .getElementById("certificateModal")
+    .addEventListener("click",function(e){
+
+        if(e.target === this){
+
+            closeModal();
+
+        }
+
+    });
+
+
+/* =========================
+   RESUME
+========================= */
+
+const resumeUpload =
+    document.getElementById("resumeUpload");
+
+const resumeActions =
+    document.getElementById("resumeActions");
+
+
+resumeUpload.addEventListener("change",function(){
+
+    const file = this.files[0];
+
+    if(!file) return;
+
+
+    if(file.type !== "application/pdf"){
+
+        alert("Please upload a PDF resume.");
+
+        return;
+
+    }
+
+
+    const reader =
+        new FileReader();
+
+
+    reader.onload = function(e){
+
+        localStorage.setItem(
+            "resumeFile",
+            JSON.stringify({
+                name:file.name,
+                data:e.target.result
+            })
+        );
+
+
+        displayResume();
+
+        alert("Resume uploaded successfully!");
+
+    };
+
+
+    reader.readAsDataURL(file);
+
+});
+
+
+function displayResume(){
+
+    const saved =
+        localStorage.getItem(
+            "resumeFile"
+        );
+
+
+    if(!saved){
+
+        resumeActions.innerHTML = "";
+
+        return;
+
+    }
+
+
+    const resume =
+        JSON.parse(saved);
+
+
+    resumeActions.innerHTML = `
+
+        <p style="
+            color:#ff68d8;
+            margin-bottom:15px;
+        ">
+            ${resume.name}
+        </p>
+
+        <a
+            href="${resume.data}"
+            target="_blank"
+            class="btn">
+            View Resume
+        </a>
+
+        <a
+            href="${resume.data}"
+            download="${resume.name}"
+            class="btn btn-primary">
+            Download Resume
+        </a>
+
+    `;
+
+}
+
+
+displayResume();
+
+
+/* =========================
+   ACTIVE NAVIGATION
+========================= */
+
+const sections =
+    document.querySelectorAll("section");
+
+const navLinks =
+    document.querySelectorAll("nav a");
+
+
+window.addEventListener("scroll",function(){
+
+    let current = "";
+
+    sections.forEach(section => {
+
+        const top =
+            section.offsetTop - 150;
+
+        if(pageYOffset >= top){
+
+            current =
+                section.getAttribute("id");
+
+        }
+
+    });
+
+
+    navLinks.forEach(link => {
+
+        link.classList.remove("active");
+
+        if(
+            link.getAttribute("href") ===
+            "#" + current
+        ){
+
+            link.classList.add("active");
+
+        }
+
+    });
+
+});
+
+
+</script>
+
+</body>
+</html>
